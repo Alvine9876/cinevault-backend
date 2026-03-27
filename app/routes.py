@@ -12,7 +12,7 @@ def get_movies():
 
 
 # POST new movie (admin feature later)
-@main.route("/movies", methods=["POST"])
+@main.route("/movies/<int:id>", methods=["POST","GET"])
 def add_movie():
     data = request.json
 
@@ -23,6 +23,9 @@ def add_movie():
         genre=data.get("genre"),
         image_url=data.get("image_url")
     )
+def get_movie(id):
+    movie = Movie.query.get_or_404(id)
+    return movie.to_dict()
 
     db.session.add(movie)
     db.session.commit()
